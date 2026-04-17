@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
   parentPlans,
   type Medication,
@@ -101,22 +101,19 @@ export default function MedicationDashboard() {
 
   const basePhase = getBasePhase(selectedParent);
 
-  const schedule = useMemo(() => buildSchedule(selectedPhase), [selectedPhase]);
+  const schedule = buildSchedule(selectedPhase);
 
-  const nextDose = useMemo(() => {
-    const now = new Date();
-    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  const now = new Date();
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
 
-    return (
-      schedule.find((entry) => entry.minutes >= nowMinutes) ??
-      schedule[0] ?? {
-        time: "--:--",
-        minutes: 0,
-        medicationName: "Keine feste Einnahme geplant",
-        dosage: "",
-      }
-    );
-  }, [schedule]);
+  const nextDose =
+    schedule.find((entry) => entry.minutes >= nowMinutes) ??
+    schedule[0] ?? {
+      time: "--:--",
+      minutes: 0,
+      medicationName: "Keine feste Einnahme geplant",
+      dosage: "",
+    };
 
   const changedMedicationCount = selectedPhase.medications.filter((medication) => {
     const badge = getMedicationBadge(medication, selectedPhase, basePhase);
